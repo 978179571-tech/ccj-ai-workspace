@@ -1,0 +1,7 @@
+.env
+.ccj-settings.json
+workspace/
+logs/
+*.pem
+*.key
+*.log

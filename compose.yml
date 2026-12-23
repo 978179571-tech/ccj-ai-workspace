@@ -1,0 +1,32 @@
+name: ccj-ai-workspace
+
+services:
+  workspace:
+    build:
+      context: desktop
+    image: ccj-ai-workspace:local
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TITLE: CCJ AI Workspace
+      HTTP_PROXY: ${CCJ_HTTP_PROXY:-}
+      HTTPS_PROXY: ${CCJ_HTTPS_PROXY:-}
+      http_proxy: ${CCJ_HTTP_PROXY:-}
+      https_proxy: ${CCJ_HTTPS_PROXY:-}
+      NO_PROXY: localhost,127.0.0.1,::1
+      no_proxy: localhost,127.0.0.1,::1
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    ports:
+      - "127.0.0.1:${CCJ_DESKTOP_PORT:-3100}:3000"
+    volumes:
+      - profile:/config
+      - type: bind
+        source: ${CCJ_WORKSPACE_DIR:-./workspace}
+        target: /workspace
+    shm_size: 1gb
+    mem_limit: ${CCJ_MEMORY_LIMIT:-4g}
+    restart: unless-stopped
+
+volumes:
+  profile:

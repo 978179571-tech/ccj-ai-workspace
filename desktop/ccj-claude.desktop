@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=CCJ Claude Code
+Comment=Open the official Claude Code client in the workspace
+Exec=xfce4-terminal --working-directory=/workspace -e /usr/local/bin/ccj-launch-claude
+Icon=utilities-terminal
+Terminal=false
+Categories=Development;
